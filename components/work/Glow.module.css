@@ -1,0 +1,14 @@
+.glow {
+  position: absolute;
+  z-index: 0;
+  top: 8vh;
+  left: 50%;
+  width: min(1180px, 96vw);
+  height: min(70vh, 720px);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 68%, transparent), transparent 74%);
+  filter: blur(70px);
+  opacity: 0.85;
+  pointer-events: none;
+  transform: translateX(-50%);
+}

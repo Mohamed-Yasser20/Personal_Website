@@ -1,81 +1,92 @@
-# Mohamed Yasser — Personal Portfolio
+# Mohamed Yasser — Portfolio
 
-Static, dependency-free portfolio site for **Mohamed Yasser, Technical Project Manager**.
-Plain HTML + CSS + vanilla JS. No build step, no framework, no package manager.
+Personal portfolio of **Mohamed Yasser**, Technical Project Manager: a single-page site with a WebGL ground, a matching case-study page for every project, light and dark themes, and reduced-motion fallbacks throughout.
 
-## Run it locally
+Built with Next.js (App Router), React 19, TypeScript, GSAP + ScrollTrigger, plain WebGL2 and CSS Modules.
 
-Open `index.html` directly, or serve the folder:
+## Run locally
+
+Requires Node.js 20.9 or newer.
 
 ```bash
-npx serve .            # or
-python -m http.server 8080
+npm install
+npm run dev
 ```
 
-## Structure
+Open http://localhost:3000.
 
-```
-index.html          single page: hero, about, services, experience, work,
-                    skills, credentials, approach, contact
-cv.html             print-friendly CV used to export the PDF
-favicon.svg
-robots.txt
-assets/css/styles.css   design system + all layout/responsive rules
-assets/js/main.js       nav, scroll reveals, counters, copy-email, form handling
-assets/img/         profile photo (original + responsive webp), monogram.svg,
-                    OG cover, favicon/apple-touch icons
-assets/Mohamed-Yasser-CV.pdf   downloadable CV
+```bash
+npm run typecheck   # tsc --noEmit
+npm run lint        # eslint
+npm run build       # production build
+npm start           # serve the production build
 ```
 
-## Brand
+## What is on the site
 
-The **M monogram** is the identity mark — traced to vector (`assets/img/monogram.svg`,
-4 polygons, IoU 0.98 against the source artwork) and used in the header, footer,
-CV header, `favicon.svg`, `apple-touch-icon.png`, `icon-512.png`, and the OG cover.
+- **Home**: opening wall of steel blocks, split-name hero around the portrait, About and Capabilities on the night tone, the WORK zoom turn, sticky project cards, More work, Experience and education, Contact with a message builder, and the giant footer name drawn into the ground.
+- **Case studies**: `/work/[slug]`, generated from `lib/projects.ts`. A next-project card and contact section close every page.
+- **404**: a styled not-found page.
+- **Details**: theme is saved in `localStorage` (`my-theme`), the intro plays once per session (`sessionStorage` `my-intro`), keyboard focus has visible rings, and every animation has a `prefers-reduced-motion` path.
 
-- Artwork blue (light surfaces): `--brand: #1456A6`
-- On dark surfaces the mark uses the UI accent `--accent: #3B6FF6`
-- Header/footer lockup = compact version (mark + name)
+## Editing content
 
-## Deploy
+All copy and data live in `lib/`:
 
-Any static host works as-is — upload the folder contents to **GitHub Pages, Netlify,
-Vercel, Cloudflare Pages, or any shared hosting / S3**.
+| File | What it holds |
+| --- | --- |
+| `lib/site.ts` | Name, role, location, email, social links, hero facts, experience, education, certificates, small builds |
+| `lib/projects.ts` | Featured projects, case-study copy, colours, screenshots or clips |
+| `lib/capabilities.ts` | What he does, tools and "also" lines |
+| `lib/mark.ts` | Monogram geometry |
 
-- **Netlify / Vercel:** drag-and-drop the folder, or connect the repo with build
-  command *(empty)* and publish directory `/` (repo root of this folder).
-- **GitHub Pages:** push and publish from the repository root (or `/docs`).
-- No environment variables, no server code.
+Copy that Mohamed has not supplied yet is marked **`TODO`** in these files, and appears as visible `TODO` text on the site on purpose. The three current projects (`todo-project-1`, `todo-project-2`, `todo-project-3`) are placeholders so the layout works end to end; replace them with the real case studies.
 
-## Before going live (2 quick edits)
+Open items before launch:
 
-1. `index.html` → line ~12: add the canonical and Open Graph URL once the domain exists:
-   ```html
-   <link rel="canonical" href="https://your-domain.com/">
-   <meta property="og:url" content="https://your-domain.com/">
-   ```
-2. `robots.txt` → replace `Sitemap: https://your-domain.com/sitemap.xml` with the real URL.
+- real project case studies (including client permission, roles, outcomes and screenshots or clips),
+- any certificates, plus in-progress education or roles,
+- WhatsApp number in `lib/site.ts` (the WhatsApp action stays disabled with a visible note until then),
+- availability sentence in the contact section,
+- production domain and final logo / Open Graph image in `app/layout.tsx` and `app/opengraph-image.jpg`.
 
-## Content rules applied
+## Project layout
 
-- Every fact (roles, projects, contact details, tools, education) comes from the
-  CV/profile material supplied for Mohamed Yasser — nothing invented.
-- **No** fake metrics, certification logos, client logos, testimonials, or category
-  filters that would imply data we do not have.
-- Professional development is shown honestly as *In Progress / Planned — 2026*.
-- Language levels are shown as plain levels (no percentage bars).
+```text
+app/
+  layout.tsx, page.tsx, globals.css, not-found.tsx
+  work/[slug]/page.tsx, page.module.css
+  fonts/                     local webfonts + OFL licences
+  icon.svg, opengraph-image.jpg, opengraph-image.alt.txt
+components/
+  Ground, Header, Bot, ThemeButton, Clip, Icon, Mark, land.ts
+  home/                      Hero, About, LitText, Capabilities, WorkTurn, Projects,
+                             Stack, Layers, Experience, Certificates, Contact,
+                             StartProject, CopyEmail, Loader, loader-scene, flat, portrait
+  work/                      Glow
+lib/
+  site.ts, projects.ts, capabilities.ts, mark.ts, icons.ts
+  land / stage / theme / bands / tint / gl helpers
+public/
+  MY-CV.pdf, portrait/photo.webp, intro/wall.webp
+```
+
+## Fonts and assets
+
+- **Hubot Sans** and **DINish** are bundled locally in `app/fonts/` under the SIL Open Font License (licence texts are kept beside the files).
+- The portrait (`public/portrait/photo.webp`) and CV (`public/MY-CV.pdf`) are Mohamed's own assets.
+- The WebGL ground, portrait reveal, WORK canvas and opening wall are hand-written; no graphics library is used.
 
 ## Contact form
 
-The form validates in the browser and, with no backend configured, opens the
-visitor's mail client pre-filled to `Mohamed.yasser.morsy.22@gmail.com`
-(honest message shown in the UI). To use a real endpoint later, wire
-`assets/js/main.js` → `handleSubmit()` to a Formspree / Netlify Forms / your API.
+There is no backend. The message builder opens WhatsApp (once a number exists) or the visitor's mail app with the message pre-filled; the page states that nothing is stored. Email copying uses the Clipboard API with a status message and failure fallback.
 
-## Rebuilding the CV PDF
+## Deployment
 
-`cv.html` is the source. Print it to PDF (or use headless Chrome):
+The site is a standard Next.js app. **Vercel** is the simplest target: import this repository, keep the default Next.js build settings, and add the final domain. `@vercel/analytics` is rendered only on Vercel; it can be removed from `app/layout.tsx` if the site is hosted elsewhere.
 
-```bash
-chrome --headless --print-to-pdf=assets/Mohamed-Yasser-CV.pdf cv.html
-```
+For any other Node host, run `npm run build` and `npm start`; for a static export the WebGL and canvas features still work, but Next.js image optimisation and the Vercel analytics integration need a server or platform equivalent.
+
+## History
+
+This repository previously hosted a static HTML portfolio. That site remains in the earlier git history; the current tree is the Next.js portfolio.

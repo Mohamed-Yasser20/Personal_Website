@@ -1,0 +1,486 @@
+.capabilities {
+  overflow: clip;
+  padding-block: clamp(40px, 6vw, 90px) clamp(60px, 9vw, 140px);
+}
+
+.heading {
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(82vh, 760px);
+}
+
+.group h3 {
+  font-size: clamp(32px, 3.4vw, 52px);
+}
+
+.line {
+  margin-top: 12px;
+  font-size: var(--lead);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.tools li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel) 78%, transparent);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.also {
+  max-width: 46ch;
+  margin-top: 20px;
+}
+
+.seen {
+  margin-top: 14px;
+}
+
+.seen a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.todo {
+  color: var(--soft);
+}
+
+.split > [data-stage] {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  height: 100vh;
+  height: 100lvh;
+}
+
+/* Three delivery artefacts drawn as sheets of paper. Each state below only says how far apart they
+   are, how the stack is turned, and which sheet is up. */
+.scene {
+  --gap: 170px;
+  --tilt: 56deg;
+  --turn: -38deg;
+  --drop: 0px;
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 16 / 10;
+  transform: translateY(var(--drop)) rotateX(var(--tilt)) rotateZ(var(--turn));
+  transform-style: preserve-3d;
+  transition: transform 1s var(--out);
+}
+
+.sheet {
+  --z: 0px;
+  --lift: 0px;
+  --edge1: color-mix(in srgb, var(--accent) 64%, var(--panel));
+  --edge2: color-mix(in srgb, var(--accent) 50%, var(--panel));
+  --edge3: color-mix(in srgb, var(--accent) 38%, var(--panel));
+  --edge4: color-mix(in srgb, var(--accent) 26%, var(--night));
+  --edge5: color-mix(in srgb, var(--accent) 17%, var(--night));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--fg);
+  box-shadow:
+    -1px 1px 0 var(--edge1),
+    -2px 2px 0 var(--edge2),
+    -3px 3px 0 var(--edge3),
+    -4px 4px 0 var(--edge4),
+    -5px 5px 0 var(--edge5),
+    -30px 40px 60px color-mix(in srgb, var(--night) 62%, transparent);
+  transform: translate3d(0, 0, var(--z)) translate(var(--lift), calc(var(--lift) * -0.35));
+  transition:
+    transform 1s var(--out),
+    filter 0.6s;
+}
+
+/* The brief is the front sheet, the plan the middle one, the delivery board the back one. */
+.brief {
+  --z: var(--gap);
+}
+
+.plan {
+  --z: 0px;
+  background: color-mix(in srgb, var(--panel) 90%, var(--accent));
+}
+
+.build {
+  --z: calc(var(--gap) * -1);
+  background: color-mix(in srgb, var(--night) 42%, var(--panel));
+}
+
+.tab {
+  padding: 16px 22px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ---------- brief: a one-page scope ---------- */
+
+.briefList {
+  display: grid;
+  gap: 10px;
+  margin: 16px 22px 0;
+}
+
+.briefList > div {
+  display: grid;
+  grid-template-columns: 5.6em minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.briefList dt {
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.briefList dd {
+  display: grid;
+  gap: 5px;
+}
+
+.briefList dd i {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--line);
+}
+
+.briefList > div:nth-child(1) dd i:nth-child(2) {
+  width: 72%;
+}
+
+.briefList > div:nth-child(2) dd i:nth-child(2) {
+  width: 84%;
+}
+
+.briefList > div:nth-child(3) dd i {
+  width: 62%;
+}
+
+.briefList > div:nth-child(4) dd i {
+  width: 46%;
+  background: var(--accent);
+}
+
+/* ---------- plan: a timeline ---------- */
+
+.timeline {
+  display: grid;
+  gap: 8px;
+  margin: 16px 22px 0;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 5.6em minmax(0, 1fr) 5.8em;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.phase {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.track {
+  height: 18px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--night) 46%, transparent);
+}
+
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 58%, var(--panel)));
+}
+
+.timeline li:nth-child(1) i {
+  margin-left: 0%;
+  width: 20%;
+}
+
+.timeline li:nth-child(2) i {
+  margin-left: 8%;
+  width: 24%;
+}
+
+.timeline li:nth-child(3) i {
+  margin-left: 20%;
+  width: 44%;
+}
+
+.timeline li:nth-child(4) i {
+  margin-left: 54%;
+  width: 22%;
+}
+
+.timeline li:nth-child(5) i {
+  margin-left: 70%;
+  width: 18%;
+}
+
+.week {
+  color: var(--soft);
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- build: a delivery board ---------- */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 22px 0;
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+
+.colTitle {
+  margin-bottom: 2px;
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.card {
+  display: grid;
+  gap: 5px;
+  min-height: 30px;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--panel) 72%, var(--night));
+}
+
+.card i {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line);
+}
+
+.card i + i {
+  width: 58%;
+}
+
+/* ---------- the four states (spec §10.5) ---------- */
+
+[data-at="closed"] .scene,
+[data-at="all"] .scene {
+  --gap: 12px;
+}
+
+[data-at="closed"] .scene {
+  --tilt: 16deg;
+  --turn: -7deg;
+}
+
+[data-at="all"] .scene {
+  --tilt: 34deg;
+  --turn: -20deg;
+}
+
+[data-at="brief"] .scene {
+  --drop: 40px;
+}
+
+[data-at="plan"] .scene {
+  --drop: 60px;
+}
+
+[data-at="build"] .scene {
+  --drop: 0px;
+}
+
+[data-at="brief"] .brief,
+[data-at="plan"] .plan,
+[data-at="build"] .build {
+  --lift: 46px;
+}
+
+/* Whatever lies on top of the sheet being talked about gets out of the way. */
+[data-at="plan"] .brief,
+[data-at="build"] .plan {
+  --z: 250px;
+}
+
+[data-at="build"] .brief {
+  --z: 330px;
+}
+
+[data-at="brief"] .sheet:not(.brief) {
+  filter: brightness(0.7);
+}
+
+[data-at="plan"] .sheet:not(.plan),
+[data-at="build"] .sheet:not(.build) {
+  filter: brightness(0.62) saturate(0.8);
+}
+
+@media (max-width: 1100px) {
+  .scene {
+    --gap: 130px;
+    width: min(100%, 420px);
+  }
+}
+
+@media (max-width: 900px) {
+  .heading {
+    margin-bottom: 0;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .split > [data-stage] {
+    position: static;
+    grid-row: 1;
+    height: auto;
+    padding-block: 150px 130px;
+  }
+
+  /* On a phone the drawing only shows its open state (brief up, the others dimmed); Layers holds data-at="brief". */
+  .scene,
+  .split [data-at] .scene {
+    --gap: 84px;
+    --drop: 0px;
+    width: min(78%, 420px);
+  }
+
+  .tab {
+    padding: 10px 14px 0;
+    font-size: 13px;
+  }
+
+  .briefList {
+    gap: 5px;
+    margin: 8px 12px 0;
+  }
+
+  .briefList > div {
+    grid-template-columns: 4em minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .briefList dt {
+    font-size: 9px;
+  }
+
+  .briefList dd {
+    gap: 3px;
+  }
+
+  .briefList dd i {
+    height: 3px;
+  }
+
+  .timeline {
+    gap: 4px;
+    margin: 8px 12px 0;
+  }
+
+  .timeline li {
+    grid-template-columns: 3.6em minmax(0, 1fr) 3.8em;
+    gap: 5px;
+    font-size: 9px;
+  }
+
+  .track {
+    height: 10px;
+  }
+
+  .week {
+    font-size: 8px;
+  }
+
+  .board {
+    gap: 6px;
+    margin: 8px 12px 0;
+  }
+
+  .column {
+    gap: 3px;
+  }
+
+  .colTitle {
+    margin-bottom: 1px;
+    font-size: 9px;
+  }
+
+  .card {
+    gap: 3px;
+    min-height: 20px;
+    padding: 4px 5px;
+    border-radius: 5px;
+  }
+
+  .card i {
+    height: 3px;
+  }
+
+  .group {
+    min-height: 0;
+    padding-block: 34px;
+  }
+
+  .group + .group {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .sheet {
+    transition: none;
+  }
+}
